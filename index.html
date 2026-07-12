@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banda Dandalunda · Próximamente</title>
+    <!-- Fuente limpia y moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome 6 (versión gratuita) para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0a0c;
+            background-image: radial-gradient(circle at 30% 10%, #1e1420 0%, #0b0a0c 70%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            color: #f0eae3;
+            padding: 1.5rem;
+            line-height: 1.4;
+        }
+
+        /* contenedor principal con efecto "vidrio" */
+        .glass-card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(20, 16, 22, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 3.5rem;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 215, 200, 0.06);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 180, 150, 0.08);
+        }
+
+        /* cabecera con nombre y decoración */
+        .brand-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 180, 150, 0.15);
+            padding-bottom: 1.5rem;
+        }
+
+        .band-name {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #f7d9c0 0%, #e8b88a 50%, #dba37a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(220, 140, 100, 0.2);
+            line-height: 1.1;
+        }
+
+        .band-name i {
+            color: #dba37a;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            text-shadow: 0 0 12px #dba37a55;
+            margin-right: 6px;
+            font-size: 2.8rem;
+        }
+
+        .status-badge {
+            background: rgba(220, 140, 100, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.6rem 1.6rem;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 200, 160, 0.2);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            color: #f0d4be;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .status-badge i {
+            font-size: 0.9rem;
+            color: #f0b28a;
+        }
+
+        /* mensaje principal */
+        .hero-message {
+            margin: 2.8rem 0 2.5rem 0;
+        }
+
+        .coming-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #f0eae3;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .coming-title span {
+            background: linear-gradient(145deg, #f7d9c0, #dba37a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            padding-right: 4px;
+        }
+
+        .sub-lead {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #b9a79b;
+            max-width: 580px;
+            margin-top: 0.8rem;
+            letter-spacing: 0.3px;
+            border-left: 3px solid #dba37a55;
+            padding-left: 1.5rem;
+        }
+
+        /* acciones / redes */
+        .action-area {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem 1.5rem;
+            margin-top: 2.8rem;
+            border-top: 1px solid rgba(255, 180, 150, 0.08);
+            padding-top: 2.5rem;
+        }
+
+        .notify-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notify-btn {
+            background: rgba(220, 140, 100, 0.15);
+            border: 1px solid rgba(220, 140, 100, 0.3);
+            backdrop-filter: blur(4px);
+            color: #f0d4be;
+            padding: 0.9rem 2.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+            cursor: default;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 20px rgba(220, 140, 100, 0.05);
+        }
+
+        .notify-btn i {
+            color: #f0b28a;
+            font-size: 1.2rem;
+        }
+
+        .notify-btn:hover {
+            background: rgba(220, 140, 100, 0.25);
+            border-color: rgba(220, 140, 100, 0.6);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(200, 130, 80, 0.15);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.4rem;
+        }
+
+        .social-links a {
+            color: #c4b0a2;
+            font-size: 1.8rem;
+            transition: all 0.2s ease;
+            background: rgba(20, 16, 22, 0.5);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 100px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 200, 160, 0.05);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #f0d4be;
+            background: rgba(220, 140, 100, 0.2);
+            border-color: rgba(220, 140, 100, 0.3);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .footer-note {
+            margin-top: 2.8rem;
+            font-size: 0.9rem;
+            color: #7f6d60;
+            letter-spacing: 0.8px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            border-top: 1px solid rgba(255, 180, 150, 0.05);
+            padding-top: 1.8rem;
+        }
+
+        .footer-note i {
+            color: #a58d7e;
+            margin-right: 6px;
+        }
+
+        .footer-note a {
+            color: #b9a79b;
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(255, 200, 160, 0.2);
+        }
+
+        .footer-note a:hover {
+            color: #f0d4be;
+            border-bottom-color: #dba37a;
+        }
+
+        /* ajustes responsive */
+        @media (max-width: 700px) {
+            .glass-card {
+                padding: 2rem 1.5rem;
+                border-radius: 2.5rem;
+            }
+
+            .band-name {
+                font-size: 2.5rem;
+            }
+
+            .band-name i {
+                font-size: 2rem;
+            }
+
+            .coming-title {
+                font-size: 3rem;
+            }
+
+            .sub-lead {
+                font-size: 1.05rem;
+                padding-left: 1rem;
+            }
+
+            .action-area {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .brand-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .status-badge {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .band-name {
+                font-size: 2rem;
+            }
+
+            .coming-title {
+                font-size: 2.4rem;
+            }
+
+            .notify-btn {
+                padding: 0.7rem 1.6rem;
+                font-size: 0.95rem;
+            }
+
+            .social-links a {
+                width: 44px;
+                height: 44px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* animación sutil de pulso para el ícono de notificación */
+        @keyframes softPulse {
+            0% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+        }
+
+        .notify-btn i {
+            animation: softPulse 2.8s infinite ease-in-out;
+        }
+
+        /* toque artístico: línea decorativa */
+        .accent-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #dba37a, transparent);
+            margin: 0.2rem 0 0.8rem 0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glass-card">
+        <!-- encabezado con nombre y estado -->
+        <div class="brand-header">
+            <div>
+                <div class="band-name">
+                    <i class="fas fa-music"></i> Banda Dandalunda
+                </div>
+                <div class="accent-line"></div>
+            </div>
+            <div class="status-badge">
+                <i class="fas fa-clock"></i> 2026 · próximo lanzamiento
+            </div>
+        </div>
+
+        <!-- mensaje principal (sin reloj) -->
+        <div class="hero-message">
+            <h1 class="coming-title">
+                <span>Próximamente</span>
+            </h1>
+            <div class="sub-lead">
+                <i class="fas fa-wave-square" style="color: #dba37a; margin-right: 10px;"></i>
+                Nuevos ritmos, nueva energía. Prepárate para el sonido Dandalunda.
+            </div>
+        </div>
+
+        <!-- acciones y redes -->
+        <!-- <div class="action-area">
+            <div class="notify-wrapper">
+                <div class="notify-btn">
+                    <i class="fas fa-bell"></i> Notificarme
+                </div>
+                <span style="color:#7f6d60; font-size:0.9rem; letter-spacing:0.3px;">
+                    <i class="fas fa-envelope" style="margin-right: 6px;"></i> Suscríbete
+                </span>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div> -->
+
+        <!-- pie: aviso + copyright -->
+        <div class="footer-note">
+            <span><i class="fas fa-compact-disc"></i> Banda Dandalunda · 2026</span>
+            <span>
+                <i class="fas fa-code"></i>
+                <a href="#">bandadandalunda.innocr.com</a> ·
+                <i class="fas fa-arrow-right" style="margin-left: 6px;"></i>
+                <span style="color:#a58d7e;">próximamente</span>
+            </span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // Simular "notificarme" (efecto visual)
+            const notifyBtn = document.querySelector('.notify-btn');
+            if (notifyBtn) {
+                notifyBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check" style="animation: none;"></i> ¡Listo!';
+                    this.style.background = 'rgba(130, 200, 130, 0.15)';
+                    this.style.borderColor = 'rgba(130, 200, 130, 0.3)';
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.background = '';
+                        this.style.borderColor = '';
+                    }, 2000);
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
